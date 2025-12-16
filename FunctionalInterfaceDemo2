@@ -1,0 +1,22 @@
+import java.util.Scanner;
+interface EvenOrOdd<T,R>
+{
+    R apply(T t);
+}
+class FunctionalInterfaceDemo
+{
+    public static void main(String[] args)
+    {
+        EvenOrOdd<Integer,String> num=(s)->
+        {
+            if(s<18)
+                return "Not Eligible for Vote:"+s;
+            else
+                return "Eligible for Vote:"+s;
+        };
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the Age:");
+        int age=sc.nextInt();
+        System.out.println(num.apply(age));
+    }
+}
